@@ -1,0 +1,9 @@
+name: face_mosaic_env
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.9
+  - pip
+  - pip:
+    - opencv-python==4.12.0.88
