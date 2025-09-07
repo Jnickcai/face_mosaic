@@ -15,15 +15,36 @@ class VideoProcessor:
         对图像中检测到的人脸区域应用马赛克效果
         
         参数:
-            frame: numpy数组，表示输入的图像帧
+            frame: numpy数组,表示输入的图像帧
             faces: 列表，包含检测到的人脸坐标信息，每个元素为(x, y, w, h)元组
-                    x, y为人脸矩形框左上角坐标，w为宽度，h为高度
+                    x, y为人脸矩形框左上角坐标,w为宽度,h为高度
         
         返回值:
-            numpy数组，处理后的图像帧，人脸区域已被马赛克处理并添加绿色边框
+            numpy数组.处理后的图像帧,人脸区域已被马赛克处理并添加绿色边框
         """
         # 遍历所有检测到的人脸区域，逐个应用马赛克效果
         for (x, y, w, h) in faces:
+            # --- 安全检查开始 ---
+            if w <= 0 or h <= 0:
+                print(f"⚠️ 无效人脸尺寸: w={w}, h={h}")
+                continue
+
+            # 确保坐标不越界
+            x = max(0, x)
+            y = max(0, y)
+            x_end = min(frame.shape[1], x + w)
+            y_end = min(frame.shape[0], y + h)
+
+            if x >= x_end or y >= y_end:
+                print(f"⚠️ 人脸坐标越界: ({x},{y},{w},{h})")
+                continue
+
+            face_roi = frame[y:y_end, x:x_end]
+            
+            if face_roi.size == 0:
+                print(f"⚠️ face_roi 为空: shape={face_roi.shape}")
+                continue
+        # --- 安全检查结束 ---
             # 提取人脸区域
             face_roi = frame[y:y+h, x:x+w]
             # 将人脸区域缩小到马赛克块大小
