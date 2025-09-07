@@ -2,6 +2,12 @@
 ### 项目介绍
 一个小程序，从视频读取或者摄像头读取图像，通过opencv识别人脸，并马赛克化
 
+### 项目部署
+1. 安装miniconda
+2. 运行  conda env create -f environment.yml -n face_mosaic
+3. 运行  conda activate face_mosaic
+4. 运行  python main.py
+
 ### 项目结构
 ````text
 face_mosaic/
